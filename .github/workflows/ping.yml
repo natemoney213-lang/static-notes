@@ -1,0 +1,12 @@
+name: ping
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: ping
+        run: curl -sS -m 60 -o /dev/null -w "status=%{http_code} time=%{time_total}s\n" https://static-notes.onrender.com/
